@@ -1,16 +1,16 @@
 {
   "name": "TiviHome",
   "version": "1.0.2",
-  "revision": 2,
-  "notes": "Test update 1.0.2 - same as 1.0.1, used to check the online update.",
+  "revision": 3,
+  "notes": "TiviHome 1.0.2 (r3) - Check for updates on each launch, refresh cached downloads and log errors.",
   "packages": {
     "ipk": {
       "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.2_all.ipk",
-      "sha256": "3103aeb4dbf93d4ba16482afc937aba5f73cc59cf3c28c04c2df2deaa7e79d76"
+      "sha256": "779804107fd115d4695714375bcb4b919c34fa943e8bb41eaf5fa445429bf5ea"
     },
     "deb": {
       "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.2_all.deb",
-      "sha256": "3103aeb4dbf93d4ba16482afc937aba5f73cc59cf3c28c04c2df2deaa7e79d76"
+      "sha256": "779804107fd115d4695714375bcb4b919c34fa943e8bb41eaf5fa445429bf5ea"
     }
   }
 }
