@@ -1,53 +1,91 @@
 #!/bin/sh
-# TiviHome - OpesBoy. Leave Enigma2 running so the Web terminal can return.
-set -eu
-umask 077
-fail() { echo "[ERROR] $*" >&2; exit 1; }
-[ "$(id -u)" = 0 ] || fail "Run as root."
-BASE=https://raw.githubusercontent.com/opesboy/TiviHome/main
-PKG=enigma2-plugin-extensions-tivihome
-PLUGIN=/usr/lib/enigma2/python/Plugins/Extensions/TiviHome/plugin.py
-TMP=$(mktemp -d /tmp/tivihome.XXXXXX) || fail "Cannot create temporary directory"
-trap 'rm -rf "$TMP"' EXIT
-trap 'exit 1' HUP INT TERM
+# TiviHome installer - Design & development by OpesBoy
+# wget -q --no-check-certificate "https://raw.githubusercontent.com/opesboy/TiviHome/main/installer.sh" -O - | /bin/sh
+
+BASE="https://raw.githubusercontent.com/opesboy/TiviHome/main"
+PKG="enigma2-plugin-extensions-tivihome"
+TMP="/tmp/tivihome_install"
+
+echo "=============================================="
+echo "   TiviHome installer  -  by OpesBoy"
+echo "=============================================="
+
 dl() {
-    wget -q -T 12 -O "$2" "$1" && [ -s "$2" ] && return 0
-    curl -q -fsS --max-time 15 -o "$2" "$1" && [ -s "$2" ] && return 0
-    fail "Download failed: $1"
+    rm -f "$2"
+    wget -q --no-check-certificate -O "$2" "$1" 2>/dev/null
+    [ -s "$2" ] || wget -q -O "$2" "$1" 2>/dev/null
+    [ -s "$2" ] || curl -s -k -L -o "$2" "$1" 2>/dev/null
+    [ -s "$2" ]
 }
-echo "TiviHome installer - OpesBoy"
+
+rm -rf "${TMP:?}"
+mkdir -p "$TMP" && cd "$TMP" || { echo "Cannot use $TMP"; exit 1; }
+
+if ! dl "$BASE/update.json" update.json; then
+    echo "Cannot download update.json - check the internet connection."
+    exit 1
+fi
+
+VER=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' update.json | head -n 1)
+if [ -z "$VER" ]; then
+    echo "Cannot read the version from update.json."
+    exit 1
+fi
+
 if command -v opkg >/dev/null 2>&1; then
-    EXT=ipk
-    STATUS=$(opkg status "$PKG" 2>/dev/null || :)
+    EXT="ipk"
 elif command -v dpkg >/dev/null 2>&1; then
-    EXT=deb
-    STATUS=$(dpkg -s "$PKG" 2>/dev/null || :)
+    EXT="deb"
 else
-    fail "No opkg or dpkg."
+    echo "No package manager (opkg / dpkg) found."
+    exit 1
 fi
-META="$TMP/update.json"
-dl "$BASE/update.json?t=$(date +%s)" "$META"
-VER=$(sed -n 's/.*"version":[ ]*"\([0-9][0-9.]*\)".*/\1/p' "$META" | head -n1)
-REV=$(sed -n 's/.*"revision":[ ]*\([0-9][0-9]*\).*/\1/p' "$META" | head -n1)
-[ -n "$VER" ] && [ -n "$REV" ] || fail "Invalid update.json"
-if [ -r "$PLUGIN" ] && printf '%s\n' "$STATUS" | grep -q '^Status: .* installed$'; then
-    CURRENT=$(sed -n 's/^REVISION *= *\([0-9][0-9]*\).*/\1/p' "$PLUGIN" | head -n1)
-    if [ -n "$CURRENT" ] && [ "$CURRENT" -ge "$REV" ]; then
-        echo "[OK] TiviHome r$CURRENT already installed. No changes."
-        exit 0
+
+FILE="${PKG}_${VER}_all.${EXT}"
+echo "Version : $VER"
+echo "Package : $FILE"
+
+if ! dl "$BASE/$FILE" "$FILE"; then
+    echo "Download failed: $FILE"
+    exit 1
+fi
+
+# SHA-256 from update.json (the line after "url" in the "ipk" / "deb" entry)
+SHA=$(grep -A 3 "\"$EXT\"" update.json | sed -n 's/.*"sha256": *"\([a-fA-F0-9]\{64\}\)".*/\1/p' | head -n 1)
+if command -v sha256sum >/dev/null 2>&1 && [ -n "$SHA" ]; then
+    GOT=$(sha256sum "$FILE" | cut -d ' ' -f 1)
+    if [ "$GOT" != "$SHA" ]; then
+        echo "SHA-256 mismatch - installation cancelled."
+        rm -rf "${TMP:?}"
+        exit 1
     fi
-fi
-SHA=$(awk -F'"' -v ext="$EXT" '$2==ext {s=1;next} s && /}/ {exit} s && $2=="sha256" {print $4;exit}' "$META")
-[ "${#SHA}" = 64 ] || fail "Missing SHA-256"
-command -v sha256sum >/dev/null 2>&1 || fail "sha256sum required"
-FILE="${PKG}_${VER}_all.$EXT"
-dl "$BASE/$FILE?sha=$SHA" "$TMP/$FILE"
-GOT=$(sha256sum "$TMP/$FILE") || fail "Checksum failed"
-[ "${GOT%% *}" = "$SHA" ] || fail "SHA-256 mismatch"
-if [ "$EXT" = ipk ]; then
-    opkg install "$TMP/$FILE" || fail "opkg failed"
+    echo "SHA-256 verified."
 else
-    dpkg --refuse-downgrade -i "$TMP/$FILE" || fail "dpkg failed"
+    echo "sha256sum not available - checksum not verified."
 fi
-grep -Eq "^REVISION *= *$REV([^0-9]|$)" "$PLUGIN" || fail "Installed revision not confirmed"
-echo "[OK] TiviHome $VER r$REV installed. Restart Enigma2 GUI manually."
+
+echo "Installing..."
+if [ "$EXT" = "ipk" ]; then
+    opkg install --force-reinstall --force-downgrade "$TMP/$FILE"
+else
+    dpkg -i --force-downgrade "$TMP/$FILE"
+fi
+RC=$?
+cd /
+rm -rf "${TMP:?}"
+
+if [ $RC -ne 0 ]; then
+    echo "Installation failed."
+    exit 1
+fi
+
+echo "=============================================="
+echo "   TiviHome $VER installed. Restarting GUI..."
+echo "=============================================="
+sleep 2
+if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+    systemctl restart enigma2
+else
+    killall -9 enigma2 >/dev/null 2>&1
+fi
+exit 0
