@@ -89,3 +89,4 @@ else
     killall -9 enigma2 >/dev/null 2>&1
 fi
 exit 0
+
