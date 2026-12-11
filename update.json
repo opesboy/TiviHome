@@ -1,16 +1,16 @@
 {
   "name": "TiviHome",
-  "version": "1.0.1",
-  "revision": 1,
-  "notes": "First release in its own repository. Projectivy-style home screen for Enigma2; Python 3 and Python 2.7 (with or without PIL); HD, FHD, WQHD, UHD.",
+  "version": "1.0.2",
+  "revision": 2,
+  "notes": "Test update 1.0.2 - same as 1.0.1, used to check the online update.",
   "packages": {
     "ipk": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.1_all.ipk",
-      "sha256": "5a72e2209dff01074dd1703018c0fe8484288a1a47217de4fadcf0fd3c6801e5"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.2_all.ipk",
+      "sha256": "3103aeb4dbf93d4ba16482afc937aba5f73cc59cf3c28c04c2df2deaa7e79d76"
     },
     "deb": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.1_all.deb",
-      "sha256": "5a72e2209dff01074dd1703018c0fe8484288a1a47217de4fadcf0fd3c6801e5"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.2_all.deb",
+      "sha256": "3103aeb4dbf93d4ba16482afc937aba5f73cc59cf3c28c04c2df2deaa7e79d76"
     }
   }
 }
