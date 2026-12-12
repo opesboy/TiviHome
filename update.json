@@ -1,16 +1,16 @@
 {
   "name": "TiviHome",
-  "version": "1.0.4",
-  "revision": 5,
-  "notes": "Checks for updates on each launch. Includes the fix for the endless restart prompt when an installed plugin cannot load.",
+  "version": "1.0.5",
+  "revision": 6,
+  "notes": "Profiles with a kids lock and a profile picture at the top, 23 languages, live TV box with channel number, name and programme, bigger Extra Large box, CH+/CH- and number keys change the channel, movies and series from TiviMate E2's cache and enabled categories (also on Python 2 / VTi), rows stay loaded between opens.",
   "packages": {
     "ipk": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.4_all.ipk",
-      "sha256": "5bdcd74e56e4aed0f2fb60fab999c4ef050de6ca4edf3fb5d67bf3d0aa080b7f"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.5_all.ipk",
+      "sha256": "ca3cc21881bf8529a409007d494a8f79231e6a5f79d1b9bc665b0137d20e84ef"
     },
     "deb": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.4_all.deb",
-      "sha256": "5bdcd74e56e4aed0f2fb60fab999c4ef050de6ca4edf3fb5d67bf3d0aa080b7f"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.5_all.deb",
+      "sha256": "ca3cc21881bf8529a409007d494a8f79231e6a5f79d1b9bc665b0137d20e84ef"
     }
   }
 }

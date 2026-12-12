@@ -54,15 +54,15 @@ checks its SHA-256, installs it and restarts the GUI.
 Manual install (opkg):
 
 ```sh
-wget -O /tmp/tivihome.ipk "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.2_all.ipk" && opkg install /tmp/tivihome.ipk && killall -9 enigma2
+wget -O /tmp/tivihome.ipk "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.5_all.ipk" && opkg install /tmp/tivihome.ipk && killall -9 enigma2
 ```
 
 Open it from the plugin browser, the main menu, or set it to start with the receiver (Settings → General).
 
 ## Files · الملفات
 
-- `enigma2-plugin-extensions-tivihome_1.0.2_all.ipk` — OpenATV, OpenPLi, VTi and other opkg images
-- `enigma2-plugin-extensions-tivihome_1.0.2_all.deb` — DreamOS
+- `enigma2-plugin-extensions-tivihome_1.0.5_all.ipk` — OpenATV, OpenPLi, VTi and other opkg images
+- `enigma2-plugin-extensions-tivihome_1.0.5_all.deb` — DreamOS
 - `installer.sh` — one-line installer (see above)
 - `update.json` — version, revision and SHA-256 checksum, read by the online update and the one-press installer
 
