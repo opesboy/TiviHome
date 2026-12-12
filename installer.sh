@@ -32,7 +32,10 @@ if [ -z "$VER" ]; then
     exit 1
 fi
 
-if command -v opkg >/dev/null 2>&1; then
+# DreamOS is a dpkg/apt system; its "opkg" (when present) is only an apt wrapper that refuses .ipk
+if command -v dpkg >/dev/null 2>&1 && [ -f /var/lib/dpkg/status ] && [ ! -f /var/lib/opkg/status ]; then
+    EXT="deb"
+elif command -v opkg >/dev/null 2>&1; then
     EXT="ipk"
 elif command -v dpkg >/dev/null 2>&1; then
     EXT="deb"
@@ -68,7 +71,7 @@ echo "Installing..."
 if [ "$EXT" = "ipk" ]; then
     opkg install --force-reinstall --force-downgrade "$TMP/$FILE"
 else
-    dpkg -i --force-downgrade "$TMP/$FILE"
+    dpkg -i --force-downgrade "$TMP/$FILE" || apt-get -f -y install
 fi
 RC=$?
 cd /
