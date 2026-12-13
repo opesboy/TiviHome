@@ -1,16 +1,16 @@
 {
   "name": "TiviHome",
-  "version": "1.0.5",
-  "revision": 6,
-  "notes": "Profiles with a kids lock and a profile picture at the top, 23 languages, live TV box with channel number, name and programme, bigger Extra Large box, CH+/CH- and number keys change the channel, movies and series from TiviMate E2's cache and enabled categories (also on Python 2 / VTi), rows stay loaded between opens.",
+  "version": "1.0.6",
+  "revision": 7,
+  "notes": "New Prestige layout (TV box on the left, frosted dock at the bottom, round or rounded icons). YouTube in the plugins row. Idle mode: seven transitions, priority (movies & series first), number of matches, club crests flying in, TV box hidden. Back to the same channel after full screen, left/right wrap in a bouquet. Rows and pictures cached on disk: shown at once after a restart.",
   "packages": {
     "ipk": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.5_all.ipk",
-      "sha256": "ca3cc21881bf8529a409007d494a8f79231e6a5f79d1b9bc665b0137d20e84ef"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.6_all.ipk",
+      "sha256": "f1d3e5c58ee203292627db68abb2f5cbda86cc9917a7bae55ad33ba5808f8e95"
     },
     "deb": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.5_all.deb",
-      "sha256": "ca3cc21881bf8529a409007d494a8f79231e6a5f79d1b9bc665b0137d20e84ef"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.6_all.deb",
+      "sha256": "b8fe14e6e3dd34a41f9aab00f75382c70340bfc3c2043347b41bd24caed01d8f"
     }
   }
 }
