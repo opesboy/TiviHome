@@ -1,16 +1,16 @@
 {
   "name": "TiviHome",
-  "version": "1.0.6",
-  "revision": 7,
-  "notes": "New Prestige layout (TV box on the left, frosted dock at the bottom, round or rounded icons). YouTube in the plugins row. Idle mode: seven transitions, priority (movies & series first), number of matches, club crests flying in, TV box hidden. Back to the same channel after full screen, left/right wrap in a bouquet. Rows and pictures cached on disk: shown at once after a restart.",
+  "version": "1.0.7",
+  "revision": 8,
+  "notes": "Linked to TiviMate E2's cache on every image (Python 2.7 too). Recently added rows follow TiviMate's own Recently added feed and renew every 10 minutes. Channels row: pick a TiviMate server in the settings, its packages show in the row; OK shows a channel in the TV box, OK again opens TiviMate's player; the row stays on the channel you watched. New setting for the channel cards: classic, programme picture, blurred picture or channel colour. Faster moving through big packages.",
   "packages": {
     "ipk": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.6_all.ipk",
-      "sha256": "f1d3e5c58ee203292627db68abb2f5cbda86cc9917a7bae55ad33ba5808f8e95"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.7_all.ipk",
+      "sha256": "ff76572dfb41f39c9bf1e4e8e5fa6c52ee5783df6d433ed082d93c0f5ec4d754"
     },
     "deb": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.6_all.deb",
-      "sha256": "b8fe14e6e3dd34a41f9aab00f75382c70340bfc3c2043347b41bd24caed01d8f"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.7_all.deb",
+      "sha256": "0747312a9364d329887e5c19961721bc80333519805809fd369f06fd1c24e0b0"
     }
   }
 }
