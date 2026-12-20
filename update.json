@@ -1,16 +1,16 @@
 {
   "name": "TiviHome",
-  "version": "1.0.8",
-  "revision": 9,
+  "version": "1.0.9",
+  "revision": 10,
   "notes": "Programme pictures on channel cards (looked up once per programme when TiviMate or the receiver has none). RED on a plugin's icon removes it from the receiver, after a question. The keys of the row in focus are written at the bottom. YouTube found in the main menu on every image. Smoother and lighter home screen. New setting: matches in the live sports row (6 or 12, default 6).",
   "packages": {
     "ipk": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.8_all.ipk",
-      "sha256": "e8c33b81c1d41e57384c1bda89f30c8e32644dbb25be2db2ec9a99672b503ebe"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.9_all.ipk",
+      "sha256": "c142b677d4b6e03ed848633454601f48b18b465684ca3048d952f133cc449aa1"
     },
     "deb": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.8_all.deb",
-      "sha256": "5b2bfdaaf89f7d3a42dd826ff76052c93b3152a012abf0655c5741501c422b45"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.9_all.deb",
+      "sha256": "d29eaf6ec5bfe10f07e7e3e11af338cf60c3d061197959b7ce827f4e8a7cd59d"
     }
   }
 }
