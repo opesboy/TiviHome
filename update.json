@@ -1,16 +1,16 @@
 {
   "name": "TiviHome",
-  "version": "1.0.7",
-  "revision": 8,
-  "notes": "Linked to TiviMate E2's cache on every image (Python 2.7 too). Recently added rows follow TiviMate's own Recently added feed and renew every 10 minutes. Channels row: pick a TiviMate server in the settings, its packages show in the row; OK shows a channel in the TV box, OK again opens TiviMate's player; the row stays on the channel you watched. New setting for the channel cards: classic, programme picture, blurred picture or channel colour. Faster moving through big packages.",
+  "version": "1.0.8",
+  "revision": 9,
+  "notes": "Programme pictures on channel cards (looked up once per programme when TiviMate or the receiver has none). RED on a plugin's icon removes it from the receiver, after a question. The keys of the row in focus are written at the bottom. YouTube found in the main menu on every image. Smoother and lighter home screen. New setting: matches in the live sports row (6 or 12, default 6).",
   "packages": {
     "ipk": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.7_all.ipk",
-      "sha256": "ff76572dfb41f39c9bf1e4e8e5fa6c52ee5783df6d433ed082d93c0f5ec4d754"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.8_all.ipk",
+      "sha256": "e8c33b81c1d41e57384c1bda89f30c8e32644dbb25be2db2ec9a99672b503ebe"
     },
     "deb": {
-      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.7_all.deb",
-      "sha256": "0747312a9364d329887e5c19961721bc80333519805809fd369f06fd1c24e0b0"
+      "url": "https://raw.githubusercontent.com/opesboy/TiviHome/main/enigma2-plugin-extensions-tivihome_1.0.8_all.deb",
+      "sha256": "5b2bfdaaf89f7d3a42dd826ff76052c93b3152a012abf0655c5741501c422b45"
     }
   }
 }
